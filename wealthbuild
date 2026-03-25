@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>WealthBuild - Premium Investment Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo i {
+            color: #f59e0b;
+            margin-right: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #f59e0b;
+        }
+        
+        .admin-badge {
+            background: #ef4444;
+            color: white !important;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(168,85,247,0.2) 100%);
+            border-radius: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero .highlight {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245,158,11,0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f59e0b;
+            color: #f59e0b;
+        }
+        
+        .btn-outline:hover {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        /* Cards */
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(245,158,11,0.3);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .balance-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #f59e0b;
+            margin: 1rem 0;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .action-btn.recharge {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+        }
+        
+        .action-btn.withdraw {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            color: #f59e0b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.8rem 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #94a3b8;
+        }
+        
+        .nav-item i {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        
+        .nav-item span {
+            font-size: 0.7rem;
+        }
+        
+        .nav-item.active {
+            color: #f59e0b;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            background: #0f172a;
+            color: white;
+        }
+        
+        /* Rules Box */
+        .rules-box {
+            background: rgba(245,158,11,0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .rules-box h4 {
+            color: #f59e0b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .rules-box ul {
+            margin-left: 1.5rem;
+        }
+        
+        .rules-box li {
+            margin: 0.5rem 0;
+            color: #cbd5e1;
+        }
+        
+        /* Timer */
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ef4444;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .bank-details {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        /* Verification */
+        .account-verified {
+            background: #10b981;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        /* Request Items */
+        .request-item {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Reward Items */
+        .reward-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #0f172a;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .reward-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        /* Profile Section */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+        }
+        
+        /* Footer */
+        .footer-spacer {
+            height: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .balance-amount { font-size: 2.5rem; }
+            .nav-links { gap: 0.8rem; }
+            .nav-links a { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><i class="fas fa-chart-line"></i> WealthBuild</div>
+            <div class="nav-links">
+                <a onclick="showAuthModal()" id="authLink">Sign Up / Login</a>
+                <a onclick="logout()" id="logoutLink" class="hidden">Logout</a>
+                <a onclick="showAdminPanel()" id="adminLink" class="admin-badge hidden">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="mainContent">
+        <!-- Home Page -->
+        <div id="homePage">
+            <div class="container">
+                <div class="hero">
+                    <h1>Welcome to <span class="highlight">WealthBuild</span></h1>
+                    <p>Your trusted partner in wealth creation. Invest and earn daily returns with our secure platform.</p>
+                    <button class="btn btn-primary" onclick="showAuthModal()" style="margin-top: 1rem;">Get Started Today</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-number">10,000+</div>
+                        <div>Active Investors</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div class="stat-number">₦500M+</div>
+                        <div>Total Payouts</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-number">4.9/5</div>
+                        <div>User Rating</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-gem"></i> Investment Plans</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-coins"></i>
+                            <h4>₦3,000</h4>
+                            <p>Earn ₦1,000 daily</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-simple"></i>
+                            <h4>₦10,000</h4>
+                            <p>Earn ₦3,500 daily</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-crown"></i>
+                            <h4>₦50,000</h4>
+                            <p>Earn ₦18,000 daily</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-shield-alt"></i> Why Choose Us?</h3>
+                    <div class="stats-grid">
+                        <div><i class="fas fa-check-circle" style="color:#10b981;"></i> Instant Withdrawals</div>
+                        <div><i class="fas fa-check-circle" style="color:#10b981;"></i> 24/7 Support</div>
+                        <div><i class="fas fa-check-circle" style="color:#10b981;"></i> Secure Platform</div>
+                        <div><i class="fas fa-check-circle" style="color:#10b981;"></i> Daily Rewards</div>
+                    </div>
+                </div>
+
+                <!-- Login/Signup at bottom of home page -->
+                <div class="card" style="text-align: center;">
+                    <h3><i class="fas fa-user-plus"></i> Join Thousands of Investors</h3>
+                    <p>Create your account today and start earning!</p>
+                    <button class="btn btn-primary" onclick="showAuthModal()" style="margin-top: 1rem;">Sign Up Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="hidden">
+            <div class="container">
+                <!-- Balance Card -->
+                <div class="card balance-card">
+                    <p>Available Balance</p>
+                    <div class="balance-amount">₦<span id="balance">0</span></div>
+                    <p>Total Earned: ₦<span id="totalEarned">0</span></p>
+                </div>
+
+                <!-- Action Buttons (Separate from balance) -->
+                <div class="action-buttons">
+                    <div class="action-btn recharge" onclick="showRechargeRules()">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Recharge</span>
+                    </div>
+                    <div class="action-btn withdraw" onclick="showWithdrawRules()">
+                        <i class="fas fa-download"></i>
+                        <span>Withdraw</span>
+                    </div>
+                </div>
+
+                <!-- Active Investments -->
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Active Investments</h3>
+                    <div id="activeInvestments">No active investments</div>
+                </div>
+
+                <!-- Daily Reward -->
+                <div class="card">
+                    <h3><i class="fas fa-gift"></i> Daily Reward</h3>
+                    <div id="dailyRewardInfo"></div>
+                    <button class="btn btn-warning" onclick="claimDailyReward()" id="claimDailyBtn" style="width:100%; margin-top:1rem;">Claim Today's Reward</button>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Recent Transactions</h3>
+                    <div id="transactionHistory" style="max-height:300px; overflow-y:auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reward Page -->
+        <div id="rewardPage" class="hidden">
+            <div class="container">
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> Daily Rewards</h3>
+                    <div id="dailyRewardsList"></div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-star"></i> Bonus Rewards</h3>
+                    <div id="bonusRewards"></div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-simple"></i> Reward Progress</h3>
+                    <div id="rewardProgress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="hidden">
+            <div class="container">
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 id="profileUsername">Username</h2>
+                        <p id="profileEmail">email@example.com</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar"></i>
+                            <div>Member Since</div>
+                            <div id="joinDate">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>Referrals</div>
+                            <div id="profileReferrals">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div>Rank</div>
+                            <div id="userRank">Bronze</div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background:#0f172a;">
+                        <h3><i class="fas fa-link"></i> Referral Link</h3>
+                        <input type="text" id="referralLink" readonly style="width:100%; padding:0.8rem; border-radius:10px; background:#1e293b; color:white; border:none;">
+                        <button class="btn btn-primary" onclick="copyReferralLink()" style="margin-top:0.5rem; width:100%;">Copy Link</button>
+                        <p style="margin-top:0.5rem;">Earn ₦1,000 for every friend who joins!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="navigateTo('home')" id="navHome">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="navigateTo('recharge')" id="navRecharge">
+            <i class="fas fa-plus-circle"></i>
+            <span>Recharge</span>
+        </div>
+        <div class="nav-item" onclick="navigateTo('reward')" id="navReward">
+            <i class="fas fa-gift"></i>
+            <span>Reward</span>
+        </div>
+        <div class="nav-item" onclick="navigateTo('profile')" id="navProfile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <div class="footer-spacer"></div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div id="signupForm">
+                <h2 style="text-align:center;">Create Account</h2>
+                <p style="text-align:center; color:#94a3b8;">Get ₦75,000 welcome bonus!</p>
+                <input type="text" id="signupUsername" placeholder="Username">
+                <input type="email" id="signupEmail" placeholder="Email">
+                <input type="password" id="signupPassword" placeholder="Password (min 8)">
+                <button class="btn btn-primary" onclick="signup()" style="width:100%;">Sign Up</button>
+                <p style="text-align:center; margin-top:1rem;">Already have an account? <a onclick="switchToLogin()" style="color:#f59e0b; cursor:pointer;">Login</a></p>
+                <div id="signupError" style="color:#ef4444; text-align:center; margin-top:0.5rem;"></div>
+            </div>
+            <div id="loginForm" class="hidden">
+                <h2 style="text-align:center;">Welcome Back</h2>
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button class="btn btn-primary" onclick="login()" style="width:100%;">Login</button>
+                <p style="text-align:center; margin-top:1rem;">No account? <a onclick="switchToSignup()" style="color:#f59e0b; cursor:pointer;">Sign Up</a></p>
+                <div id="loginError" style="color:#ef4444; text-align:center; margin-top:0.5rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recharge Rules Modal -->
+    <div id="rechargeRulesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRechargeRulesModal()">&times;</span>
+            <h2><i class="fas fa-file-alt"></i> Recharge Rules</h2>
+            <div class="rules-box">
+                <h4>📋 Important Guidelines:</h4>
+                <ul>
+                    <li>Minimum recharge amount: ₦3,000</li>
+                    <li>Payment must be made within 2 minutes</li>
+                    <li>Use the exact account details provided</li>
+                    <li>Payment confirmation required for approval</li>
+                    <li>Admin approves all recharge requests</li>
+                    <li>Funds reflect after admin approval</li>
+                </ul>
+            </div>
+            <div class="rules-box">
+                <h4>💰 Investment Returns:</h4>
+                <ul>
+                    <li>₦3,000 → ₦1,000 daily (33% daily)</li>
+                    <li>₦10,000 → ₦3,500 daily (35% daily)</li>
+                    <li>₦20,000 → ₦7,000 daily (35% daily)</li>
+                    <li>₦50,000 → ₦18,000 daily (36% daily)</li>
+                    <li>₦100,000+ → ₦40,000 daily (40% daily)</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" onclick="closeRechargeRulesModal(); showRechargeAmounts()" style="width:100%; margin-top:1rem;">I Understand, Proceed</button>
+        </div>
+    </div>
+
+    <!-- Withdraw Rules Modal -->
+    <div id="withdrawRulesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeWithdrawRulesModal()">&times;</span>
+            <h2><i class="fas fa-file-alt"></i> Withdrawal Rules</h2>
+            <div class="rules-box">
+                <h4>📋 Important Guidelines:</h4>
+                <ul>
+                    <li>Minimum withdrawal: ₦1,000</li>
+                    <li>Withdrawals processed within 24-48 hours</li>
+                    <li>Account name must match registered name</li>
+                    <li>Admin approval required for all withdrawals</li>
+                    <li>First withdrawal may take up to 48 hours</li>
+                </ul>
+            </div>
+            <div class="rules-box">
+                <h4>💳 Supported Methods:</h4>
+                <ul>
+                    <li>PayPal - Email address required</li>
+                    <li>Moniepoint - Account number required</li>
+                    <li>Opay - Phone number required</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" onclick="closeWithdrawRulesModal(); showWithdrawForm()" style="width:100%; margin-top:1rem;">I Understand, Proceed</button>
+        </div>
+    </div>
+
+    <!-- Recharge Amounts Modal -->
+    <div id="rechargeAmountsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRechargeAmountsModal()">&times;</span>
+            <h2><i class="fas fa-coins"></i> Select Investment Amount</h2>
+            <div onclick="selectRechargeAmount(3000, 1000)" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-chart-line"></i> <strong>₦3,000</strong> - Earn ₦1,000 daily
+            </div>
+            <div onclick="selectRechargeAmount(10000, 3500)" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-chart-line"></i> <strong>₦10,000</strong> - Earn ₦3,500 daily
+            </div>
+            <div onclick="selectRechargeAmount(20000, 7000)" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-chart-line"></i> <strong>₦20,000</strong> - Earn ₦7,000 daily
+            </div>
+            <div onclick="selectRechargeAmount(50000, 18000)" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-chart-line"></i> <strong>₦50,000</strong> - Earn ₦18,000 daily
+            </div>
+            <div onclick="selectRechargeAmount(100000, 40000)" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-chart-line"></i> <strong>₦100,000+</strong> - Earn ₦40,000 daily
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2><i class="fas fa-credit-card"></i> Payment Details</h2>
+            <div class="bank-details">
+                <p><i class="fas fa-university"></i> <strong>Bank:</strong> Moniepoint</p>
+                <p><i class="fas fa-hashtag"></i> <strong>Account:</strong> 7087960005</p>
+                <p><i class="fas fa-user"></i> <strong>Name:</strong> Ahmad Olasupo</p>
+                <p><i class="fas fa-money-bill"></i> <strong>Amount:</strong> ₦<span id="paymentAmount">0</span></p>
+            </div>
+            <div class="timer" id="timer">02:00</div>
+            <p style="font-size:0.8rem; text-align:center;">⚠️ This code expires in 2 minutes!</p>
+            <button class="btn btn-success" onclick="confirmPaymentSent()" style="width:100%; margin-top:1rem;">✅ I Have Sent the Payment</button>
+        </div>
+    </div>
+
+    <!-- Withdraw Form Modal -->
+    <div id="withdrawFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeWithdrawFormModal()">&times;</span>
+            <h2><i class="fas fa-download"></i> Withdrawal Request</h2>
+            <p>Available Balance: ₦<span id="withdrawBalanceAmount">0</span></p>
+            
+            <h3>Select Method:</h3>
+            <div onclick="selectWithdrawMethod('paypal')" id="methodPaypal" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fab fa-paypal"></i> PayPal
+            </div>
+            <div onclick="selectWithdrawMethod('moniepoint')" id="methodMoniepoint" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-university"></i> Moniepoint
+            </div>
+            <div onclick="selectWithdrawMethod('opay')" id="methodOpay" style="padding:1rem; background:#0f172a; border-radius:10px; margin:0.5rem 0; cursor:pointer;">
+                <i class="fas fa-mobile-alt"></i> Opay
+            </div>
+            
+            <div id="accountFields" style="margin-top:1rem;"></div>
+            
+            <h3>Amount:</h3>
+            <input type="number" id="withdrawAmountInput" placeholder="Enter amount (min ₦1,000)">
+            
+            <button class="btn btn-primary" onclick="submitWithdrawRequest()" style="width:100%; margin-top:1rem;">Submit Request</button>
+            <div id="withdrawError" style="color:#ef4444; margin-top:0.5rem;"></div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden">
+        <div class="container">
+            <div class="card">
+                <h2><i class="fas fa-shield-alt"></i> Admin Control Panel</h2>
+                <p>Manage all user requests here</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-plus-circle"></i> Pending Recharges</h3>
+                <div id="pendingRecharges"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-download"></i> Pending Withdrawals</h3>
+                <div id="pendingWithdrawals"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-gift"></i> Pending Daily Rewards</h3>
+                <div id="pendingDailyRewards"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-users"></i> All Users</h3>
+                <div id="allUsersList"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-chart-bar"></i> Statistics</h3>
+                <p>Total Users: <span id="totalUsers">0</span></p>
+                <p>Total Investments: ₦<span id="totalInvestments">0</span></p>
+                <p>Total Withdrawals: ₦<span id="totalWithdrawals">0</span></p>
+                <button class="btn btn-danger" onclick="clearAllData()">Reset All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ DATA ============
+        let users = JSON.parse(localStorage.getItem('wealthUsers')) || {};
+        let requests = JSON.parse(localStorage.getItem('wealthRequests')) || {
+            recharges: [],
+            withdrawals: [],
+            dailyRewards: []
+        };
+        let currentUser = localStorage.getItem('currentWealthUser');
+        
+        const ADMIN_EMAIL = "admin@wealth.com";
+        const ADMIN_PASSWORD = "admin123";
+        
+        let selectedRechargeAmount = null;
+        let selectedRechargeDaily = null;
+        let selectedWithdrawMethod = null;
+        let paymentTimer = null;
+        
+        // Bank verification (simulated)
+        function verifyAccountNumber(accountNumber, method) {
+            // Simulated account verification
+            if (accountNumber.length >= 10) {
+                return { success: true, name: "Verified User", bank: method };
+            }
+            return { success: false };
+        }
+        
+        function saveData() {
+            localStorage.setItem('wealthUsers', JSON.stringify(users));
+            localStorage.setItem('wealthRequests', JSON.stringify(requests));
+        }
+        
+        // ============ NAVIGATION ============
+        function navigateTo(page) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList
